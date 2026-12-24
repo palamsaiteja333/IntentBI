@@ -1,0 +1,53 @@
+{
+  "currency": "USD",
+  "datasets": {
+    "demo": {
+      "file": "demo.sqlite",
+      "rows": {
+        "employees": 5,
+        "payments": 7,
+        "products": 2,
+        "purchase_order_items": 14,
+        "purchase_orders": 12,
+        "suppliers": 4
+      }
+    },
+    "financial": {
+      "file": "financial.sqlite",
+      "rows": {
+        "employees": 5,
+        "payments": 3,
+        "products": 2,
+        "purchase_order_items": 3,
+        "purchase_orders": 2,
+        "suppliers": 1
+      }
+    },
+    "financial_plus_25": {
+      "file": "financial_plus_25.sqlite",
+      "rows": {
+        "employees": 5,
+        "payments": 4,
+        "products": 2,
+        "purchase_order_items": 3,
+        "purchase_orders": 2,
+        "suppliers": 1
+      }
+    },
+    "ranking": {
+      "file": "ranking.sqlite",
+      "rows": {
+        "employees": 5,
+        "payments": 3,
+        "products": 2,
+        "purchase_order_items": 7,
+        "purchase_orders": 6,
+        "suppliers": 4
+      }
+    }
+  },
+  "reporting_date": "2027-01-15",
+  "schema_version": 1,
+  "synthetic": true,
+  "timezone": "America/Toronto"
+}

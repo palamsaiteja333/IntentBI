@@ -1,0 +1,3 @@
+-r requirements.txt
+boto3[crt]==1.45.8
+streamlit==1.69.0

@@ -1,0 +1,2125 @@
+[
+  {
+    "id": "residence_choice",
+    "attempt": 1,
+    "question": "Where is Kiran from?",
+    "dataset": "financial",
+    "choice": "residence",
+    "status": "ok",
+    "answer": "residence: San Ramon, California, US",
+    "rows": [
+      {
+        "residence": "San Ramon, California, US"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "financial.sqlite",
+      "spec": {
+        "kind": "lookup",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "financial.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [],
+        "sort": [],
+        "limit": null,
+        "entity": "employee",
+        "name": null,
+        "identity": "B1",
+        "attributes": [
+          "residence"
+        ],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "employee_facts",
+          "operation": "lookup",
+          "inputs": [],
+          "key": [
+            "id"
+          ],
+          "relationship": null
+        }
+      ],
+      "sql": "SELECT employees.current_city AS residence_0, employees.current_region AS residence_1, employees.current_country AS residence_2 \nFROM employees \nWHERE employees.employee_id = :identity",
+      "bindings": {
+        "identity": "B1"
+      },
+      "elapsed_ms": 5.522,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2780,
+          "outputTokens": 111,
+          "totalTokens": 2891
+        },
+        "latency_ms": 985
+      },
+      "tool_arguments": {
+        "kind": "lookup",
+        "entity": "employee",
+        "name": "Kiran",
+        "attributes": [
+          "residence"
+        ]
+      },
+      "confirmed_meaning": "Current residence"
+    },
+    "passed": true,
+    "elapsed_ms": 1281.15
+  },
+  {
+    "id": "residence_choice",
+    "attempt": 2,
+    "question": "Where is Kiran from?",
+    "dataset": "financial",
+    "choice": "residence",
+    "status": "ok",
+    "answer": "residence: San Ramon, California, US",
+    "rows": [
+      {
+        "residence": "San Ramon, California, US"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "financial.sqlite",
+      "spec": {
+        "kind": "lookup",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "financial.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [],
+        "sort": [],
+        "limit": null,
+        "entity": "employee",
+        "name": null,
+        "identity": "B1",
+        "attributes": [
+          "residence"
+        ],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "employee_facts",
+          "operation": "lookup",
+          "inputs": [],
+          "key": [
+            "id"
+          ],
+          "relationship": null
+        }
+      ],
+      "sql": "SELECT employees.current_city AS residence_0, employees.current_region AS residence_1, employees.current_country AS residence_2 \nFROM employees \nWHERE employees.employee_id = :identity",
+      "bindings": {
+        "identity": "B1"
+      },
+      "elapsed_ms": 1.392,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2780,
+          "outputTokens": 111,
+          "totalTokens": 2891
+        },
+        "latency_ms": 1027
+      },
+      "tool_arguments": {
+        "kind": "lookup",
+        "entity": "employee",
+        "name": "Kiran",
+        "attributes": [
+          "residence"
+        ]
+      },
+      "confirmed_meaning": "Current residence"
+    },
+    "passed": true,
+    "elapsed_ms": 1193.02,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  },
+  {
+    "id": "residence_choice",
+    "attempt": 3,
+    "question": "Where is Kiran from?",
+    "dataset": "financial",
+    "choice": "residence",
+    "status": "ok",
+    "answer": "residence: San Ramon, California, US",
+    "rows": [
+      {
+        "residence": "San Ramon, California, US"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "financial.sqlite",
+      "spec": {
+        "kind": "lookup",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "financial.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [],
+        "sort": [],
+        "limit": null,
+        "entity": "employee",
+        "name": null,
+        "identity": "B1",
+        "attributes": [
+          "residence"
+        ],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "employee_facts",
+          "operation": "lookup",
+          "inputs": [],
+          "key": [
+            "id"
+          ],
+          "relationship": null
+        }
+      ],
+      "sql": "SELECT employees.current_city AS residence_0, employees.current_region AS residence_1, employees.current_country AS residence_2 \nFROM employees \nWHERE employees.employee_id = :identity",
+      "bindings": {
+        "identity": "B1"
+      },
+      "elapsed_ms": 2.96,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2780,
+          "outputTokens": 111,
+          "totalTokens": 2891
+        },
+        "latency_ms": 1086
+      },
+      "tool_arguments": {
+        "kind": "lookup",
+        "entity": "employee",
+        "name": "Kiran",
+        "attributes": [
+          "residence"
+        ]
+      },
+      "confirmed_meaning": "Current residence"
+    },
+    "passed": true,
+    "elapsed_ms": 1232.96,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  },
+  {
+    "id": "spend_choice",
+    "attempt": 1,
+    "question": "How much did we spend in Q4 2026?",
+    "dataset": "financial",
+    "choice": "posted_payments",
+    "status": "ok",
+    "answer": "Payment posting dates: 2026-10-01 to before 2027-01-01\nTotal | Posted payments: $500.00\nUSD; as of January 15, 2027.",
+    "rows": [
+      {
+        "posted_payments": 50000
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "financial.sqlite",
+      "spec": {
+        "kind": "analyze",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "financial.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [
+          "posted_payments"
+        ],
+        "group_by": [],
+        "filters": [
+          [
+            "posted_in",
+            [
+              "2026-10-01",
+              "2027-01-01"
+            ]
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "payment_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "per_order",
+          "operation": "left_join",
+          "inputs": [
+            "eligible_orders",
+            "payment_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "grouped",
+          "operation": "aggregate",
+          "inputs": [
+            "per_order"
+          ],
+          "key": [],
+          "relationship": null
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff), \npayment_totals AS \n(SELECT payments.po_id AS po_id, sum(payments.amount_cents) AS paid_cents \nFROM payments JOIN eligible_orders ON payments.po_id = eligible_orders.po_id \nWHERE payments.payment_status = :payment_state AND payments.posted_on < :payment_cutoff AND payments.posted_on >= :posted_in_start AND payments.posted_on < :posted_in_end GROUP BY payments.po_id), \nper_order AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, coalesce(payment_totals.paid_cents, :coalesce_2) AS paid_cents \nFROM eligible_orders LEFT OUTER JOIN payment_totals ON eligible_orders.po_id = payment_totals.po_id), \ngrouped AS \n(SELECT count(per_order.po_id) AS _count, coalesce(sum(per_order.paid_cents), :coalesce_1) AS posted_payments \nFROM per_order)\n SELECT grouped._count, grouped.posted_payments \nFROM grouped",
+      "bindings": {
+        "coalesce_1": 0,
+        "coalesce_2": 0,
+        "snapshot_end": "2027-01-16",
+        "approval_state": "APPROVED",
+        "approval_cutoff": "2027-01-16",
+        "payment_state": "POSTED",
+        "payment_cutoff": "2027-01-16",
+        "posted_in_start": "2026-10-01",
+        "posted_in_end": "2027-01-01"
+      },
+      "elapsed_ms": 5.402,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2785,
+          "outputTokens": 105,
+          "totalTokens": 2890
+        },
+        "latency_ms": 921
+      },
+      "tool_arguments": {
+        "kind": "analyze",
+        "metrics": [
+          "posted_payments"
+        ],
+        "filters": {
+          "posted_in": "2026-Q4"
+        }
+      },
+      "confirmed_meaning": "Posted payments"
+    },
+    "passed": true,
+    "elapsed_ms": 1094.12
+  },
+  {
+    "id": "rank_tie",
+    "attempt": 1,
+    "question": "Rank the top 1 supplier by approved value of engineering orders over $5,000 in Q4 2026.",
+    "dataset": "ranking",
+    "choice": null,
+    "status": "ok",
+    "answer": "Approved dates: 2026-10-01 to before 2027-01-01\nTie at ranking cutoff: limited to requested N; stable group ID breaks ties.\nSummit Signal | Approved order value: $10,600.00\nUSD; as of January 15, 2027.",
+    "rows": [
+      {
+        "supplier": "S1",
+        "approved_order_value": 1060000,
+        "supplier_label": "Summit Signal"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "ranking.sqlite",
+      "spec": {
+        "kind": "analyze",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "ranking.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [
+          "approved_order_value"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": [
+          [
+            "approved_in",
+            [
+              "2026-10-01",
+              "2027-01-01"
+            ]
+          ],
+          [
+            "department",
+            "engineering"
+          ],
+          [
+            "order_value",
+            [
+              "gt",
+              500000
+            ]
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [
+          "approved_order_value",
+          "desc"
+        ],
+        "limit": 1,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "line_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "orders_with_line_totals",
+          "operation": "join",
+          "inputs": [
+            "eligible_orders",
+            "line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "qualified_orders",
+          "operation": "filter",
+          "inputs": [
+            "orders_with_line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "grouped",
+          "operation": "aggregate",
+          "inputs": [
+            "qualified_orders"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "label_supplier",
+          "operation": "label",
+          "inputs": [
+            "grouped"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff AND lower(purchase_orders.ordering_department) = :department AND purchase_orders.approved_on >= :approved_in_start AND purchase_orders.approved_on < :approved_in_end), \nline_totals AS \n(SELECT purchase_order_items.po_id AS po_id, sum(purchase_order_items.quantity * purchase_order_items.unit_price_cents) AS ordered_cents \nFROM purchase_order_items JOIN eligible_orders ON purchase_order_items.po_id = eligible_orders.po_id GROUP BY purchase_order_items.po_id), \norders_with_line_totals AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, line_totals.ordered_cents AS ordered_cents \nFROM eligible_orders JOIN line_totals ON eligible_orders.po_id = line_totals.po_id), \nqualified_orders AS \n(SELECT orders_with_line_totals.po_id AS po_id, orders_with_line_totals.buyer AS buyer, orders_with_line_totals.supplier AS supplier, orders_with_line_totals.department AS department, orders_with_line_totals.ordered_cents AS ordered_cents \nFROM orders_with_line_totals \nWHERE orders_with_line_totals.ordered_cents > :order_threshold), \ngrouped AS \n(SELECT qualified_orders.supplier AS supplier, count(qualified_orders.po_id) AS _count, coalesce(sum(qualified_orders.ordered_cents), :coalesce_1) AS approved_order_value \nFROM qualified_orders GROUP BY qualified_orders.supplier)\n SELECT grouped.supplier, grouped._count, grouped.approved_order_value, suppliers.supplier_name AS supplier_label \nFROM grouped JOIN suppliers ON grouped.supplier = suppliers.supplier_id ORDER BY grouped.supplier",
+      "bindings": {
+        "coalesce_1": 0,
+        "snapshot_end": "2027-01-16",
+        "approval_state": "APPROVED",
+        "approval_cutoff": "2027-01-16",
+        "department": "engineering",
+        "approved_in_start": "2026-10-01",
+        "approved_in_end": "2027-01-01",
+        "order_threshold": 500000
+      },
+      "elapsed_ms": 7.019,
+      "row_count": 2,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2790,
+          "outputTokens": 203,
+          "totalTokens": 2993
+        },
+        "latency_ms": 1479
+      },
+      "tool_arguments": {
+        "kind": "analyze",
+        "metrics": [
+          "approved_order_value"
+        ],
+        "filters": {
+          "department": "engineering",
+          "order_value": {
+            "op": "gt",
+            "usd": "5000"
+          },
+          "approved_in": "2026-Q4"
+        },
+        "group_by": [
+          "supplier"
+        ],
+        "sort": {
+          "metric": "approved_order_value",
+          "direction": "desc"
+        },
+        "limit": 1
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1653.0
+  },
+  {
+    "id": "rank_tie",
+    "attempt": 2,
+    "question": "Rank the top 1 supplier by approved value of engineering orders over $5,000 in Q4 2026.",
+    "dataset": "ranking",
+    "choice": null,
+    "status": "ok",
+    "answer": "Approved dates: 2026-10-01 to before 2027-01-01\nTie at ranking cutoff: limited to requested N; stable group ID breaks ties.\nSummit Signal | Approved order value: $10,600.00\nUSD; as of January 15, 2027.",
+    "rows": [
+      {
+        "supplier": "S1",
+        "approved_order_value": 1060000,
+        "supplier_label": "Summit Signal"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "ranking.sqlite",
+      "spec": {
+        "kind": "analyze",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "ranking.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [
+          "approved_order_value"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": [
+          [
+            "approved_in",
+            [
+              "2026-10-01",
+              "2027-01-01"
+            ]
+          ],
+          [
+            "department",
+            "engineering"
+          ],
+          [
+            "order_value",
+            [
+              "gt",
+              500000
+            ]
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [
+          "approved_order_value",
+          "desc"
+        ],
+        "limit": 1,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "line_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "orders_with_line_totals",
+          "operation": "join",
+          "inputs": [
+            "eligible_orders",
+            "line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "qualified_orders",
+          "operation": "filter",
+          "inputs": [
+            "orders_with_line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "grouped",
+          "operation": "aggregate",
+          "inputs": [
+            "qualified_orders"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "label_supplier",
+          "operation": "label",
+          "inputs": [
+            "grouped"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff AND lower(purchase_orders.ordering_department) = :department AND purchase_orders.approved_on >= :approved_in_start AND purchase_orders.approved_on < :approved_in_end), \nline_totals AS \n(SELECT purchase_order_items.po_id AS po_id, sum(purchase_order_items.quantity * purchase_order_items.unit_price_cents) AS ordered_cents \nFROM purchase_order_items JOIN eligible_orders ON purchase_order_items.po_id = eligible_orders.po_id GROUP BY purchase_order_items.po_id), \norders_with_line_totals AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, line_totals.ordered_cents AS ordered_cents \nFROM eligible_orders JOIN line_totals ON eligible_orders.po_id = line_totals.po_id), \nqualified_orders AS \n(SELECT orders_with_line_totals.po_id AS po_id, orders_with_line_totals.buyer AS buyer, orders_with_line_totals.supplier AS supplier, orders_with_line_totals.department AS department, orders_with_line_totals.ordered_cents AS ordered_cents \nFROM orders_with_line_totals \nWHERE orders_with_line_totals.ordered_cents > :order_threshold), \ngrouped AS \n(SELECT qualified_orders.supplier AS supplier, count(qualified_orders.po_id) AS _count, coalesce(sum(qualified_orders.ordered_cents), :coalesce_1) AS approved_order_value \nFROM qualified_orders GROUP BY qualified_orders.supplier)\n SELECT grouped.supplier, grouped._count, grouped.approved_order_value, suppliers.supplier_name AS supplier_label \nFROM grouped JOIN suppliers ON grouped.supplier = suppliers.supplier_id ORDER BY grouped.supplier",
+      "bindings": {
+        "coalesce_1": 0,
+        "snapshot_end": "2027-01-16",
+        "approval_state": "APPROVED",
+        "approval_cutoff": "2027-01-16",
+        "department": "engineering",
+        "approved_in_start": "2026-10-01",
+        "approved_in_end": "2027-01-01",
+        "order_threshold": 500000
+      },
+      "elapsed_ms": 3.028,
+      "row_count": 2,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2790,
+          "outputTokens": 203,
+          "totalTokens": 2993
+        },
+        "latency_ms": 1429
+      },
+      "tool_arguments": {
+        "kind": "analyze",
+        "metrics": [
+          "approved_order_value"
+        ],
+        "filters": {
+          "department": "engineering",
+          "order_value": {
+            "op": "gt",
+            "usd": "5000"
+          },
+          "approved_in": "2026-Q4"
+        },
+        "group_by": [
+          "supplier"
+        ],
+        "sort": {
+          "metric": "approved_order_value",
+          "direction": "desc"
+        },
+        "limit": 1
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1679.82,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  },
+  {
+    "id": "rank_tie",
+    "attempt": 3,
+    "question": "Rank the top 1 supplier by approved value of engineering orders over $5,000 in Q4 2026.",
+    "dataset": "ranking",
+    "choice": null,
+    "status": "ok",
+    "answer": "Approved dates: 2026-10-01 to before 2027-01-01\nTie at ranking cutoff: limited to requested N; stable group ID breaks ties.\nSummit Signal | Approved order value: $10,600.00\nUSD; as of January 15, 2027.",
+    "rows": [
+      {
+        "supplier": "S1",
+        "approved_order_value": 1060000,
+        "supplier_label": "Summit Signal"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "ranking.sqlite",
+      "spec": {
+        "kind": "analyze",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "ranking.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [
+          "approved_order_value"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": [
+          [
+            "approved_in",
+            [
+              "2026-10-01",
+              "2027-01-01"
+            ]
+          ],
+          [
+            "department",
+            "engineering"
+          ],
+          [
+            "order_value",
+            [
+              "gt",
+              500000
+            ]
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [
+          "approved_order_value",
+          "desc"
+        ],
+        "limit": 1,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "line_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "orders_with_line_totals",
+          "operation": "join",
+          "inputs": [
+            "eligible_orders",
+            "line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "qualified_orders",
+          "operation": "filter",
+          "inputs": [
+            "orders_with_line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "grouped",
+          "operation": "aggregate",
+          "inputs": [
+            "qualified_orders"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "label_supplier",
+          "operation": "label",
+          "inputs": [
+            "grouped"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff AND lower(purchase_orders.ordering_department) = :department AND purchase_orders.approved_on >= :approved_in_start AND purchase_orders.approved_on < :approved_in_end), \nline_totals AS \n(SELECT purchase_order_items.po_id AS po_id, sum(purchase_order_items.quantity * purchase_order_items.unit_price_cents) AS ordered_cents \nFROM purchase_order_items JOIN eligible_orders ON purchase_order_items.po_id = eligible_orders.po_id GROUP BY purchase_order_items.po_id), \norders_with_line_totals AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, line_totals.ordered_cents AS ordered_cents \nFROM eligible_orders JOIN line_totals ON eligible_orders.po_id = line_totals.po_id), \nqualified_orders AS \n(SELECT orders_with_line_totals.po_id AS po_id, orders_with_line_totals.buyer AS buyer, orders_with_line_totals.supplier AS supplier, orders_with_line_totals.department AS department, orders_with_line_totals.ordered_cents AS ordered_cents \nFROM orders_with_line_totals \nWHERE orders_with_line_totals.ordered_cents > :order_threshold), \ngrouped AS \n(SELECT qualified_orders.supplier AS supplier, count(qualified_orders.po_id) AS _count, coalesce(sum(qualified_orders.ordered_cents), :coalesce_1) AS approved_order_value \nFROM qualified_orders GROUP BY qualified_orders.supplier)\n SELECT grouped.supplier, grouped._count, grouped.approved_order_value, suppliers.supplier_name AS supplier_label \nFROM grouped JOIN suppliers ON grouped.supplier = suppliers.supplier_id ORDER BY grouped.supplier",
+      "bindings": {
+        "coalesce_1": 0,
+        "snapshot_end": "2027-01-16",
+        "approval_state": "APPROVED",
+        "approval_cutoff": "2027-01-16",
+        "department": "engineering",
+        "approved_in_start": "2026-10-01",
+        "approved_in_end": "2027-01-01",
+        "order_threshold": 500000
+      },
+      "elapsed_ms": 4.478,
+      "row_count": 2,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2790,
+          "outputTokens": 203,
+          "totalTokens": 2993
+        },
+        "latency_ms": 1426
+      },
+      "tool_arguments": {
+        "kind": "analyze",
+        "metrics": [
+          "approved_order_value"
+        ],
+        "filters": {
+          "department": "engineering",
+          "order_value": {
+            "op": "gt",
+            "usd": "5000"
+          },
+          "approved_in": "2026-Q4"
+        },
+        "group_by": [
+          "supplier"
+        ],
+        "sort": {
+          "metric": "approved_order_value",
+          "direction": "desc"
+        },
+        "limit": 1
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1581.66,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  },
+  {
+    "id": "supplier_list",
+    "attempt": 1,
+    "question": "Which suppliers has Kiran ordered from?",
+    "dataset": "demo",
+    "choice": null,
+    "status": "ok",
+    "answer": "Scope: approved orders. Summit Signal; Juniper Wire",
+    "rows": [
+      {
+        "id": "S1",
+        "name": "Summit Signal"
+      },
+      {
+        "id": "S2",
+        "name": "Juniper Wire"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "demo.sqlite",
+      "spec": {
+        "kind": "list",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "demo.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [
+          [
+            "buyer",
+            "B1"
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": "supplier"
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "distinct_suppliers",
+          "operation": "distinct",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        },
+        {
+          "name": "supplier_labels",
+          "operation": "label",
+          "inputs": [
+            "distinct_suppliers"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.supplier_id AS supplier_id \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :list_status AND purchase_orders.approved_on < :snapshot_end AND purchase_orders.buyer_id = :buyer_identity), \ndistinct_suppliers AS \n(SELECT DISTINCT eligible_orders.supplier_id AS id \nFROM eligible_orders)\n SELECT distinct_suppliers.id, suppliers.supplier_name AS name \nFROM distinct_suppliers JOIN suppliers ON distinct_suppliers.id = suppliers.supplier_id ORDER BY distinct_suppliers.id",
+      "bindings": {
+        "snapshot_end": "2027-01-16",
+        "list_status": "APPROVED",
+        "buyer_identity": "B1"
+      },
+      "elapsed_ms": 4.326,
+      "row_count": 2,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2772,
+          "outputTokens": 97,
+          "totalTokens": 2869
+        },
+        "latency_ms": 909
+      },
+      "tool_arguments": {
+        "kind": "list",
+        "field": "supplier",
+        "filters": {
+          "buyer": "Kiran"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1068.37
+  },
+  {
+    "id": "supplier_list",
+    "attempt": 2,
+    "question": "Which suppliers has Kiran ordered from?",
+    "dataset": "demo",
+    "choice": null,
+    "status": "ok",
+    "answer": "Scope: approved orders. Summit Signal; Juniper Wire",
+    "rows": [
+      {
+        "id": "S1",
+        "name": "Summit Signal"
+      },
+      {
+        "id": "S2",
+        "name": "Juniper Wire"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "demo.sqlite",
+      "spec": {
+        "kind": "list",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "demo.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [
+          [
+            "buyer",
+            "B1"
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": "supplier"
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "distinct_suppliers",
+          "operation": "distinct",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        },
+        {
+          "name": "supplier_labels",
+          "operation": "label",
+          "inputs": [
+            "distinct_suppliers"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.supplier_id AS supplier_id \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :list_status AND purchase_orders.approved_on < :snapshot_end AND purchase_orders.buyer_id = :buyer_identity), \ndistinct_suppliers AS \n(SELECT DISTINCT eligible_orders.supplier_id AS id \nFROM eligible_orders)\n SELECT distinct_suppliers.id, suppliers.supplier_name AS name \nFROM distinct_suppliers JOIN suppliers ON distinct_suppliers.id = suppliers.supplier_id ORDER BY distinct_suppliers.id",
+      "bindings": {
+        "snapshot_end": "2027-01-16",
+        "list_status": "APPROVED",
+        "buyer_identity": "B1"
+      },
+      "elapsed_ms": 4.277,
+      "row_count": 2,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2772,
+          "outputTokens": 103,
+          "totalTokens": 2875
+        },
+        "latency_ms": 1015
+      },
+      "tool_arguments": {
+        "kind": "list",
+        "field": "supplier",
+        "filters": {
+          "buyer": "Kiran",
+          "status": "approved"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1184.14,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  },
+  {
+    "id": "supplier_list",
+    "attempt": 3,
+    "question": "Which suppliers has Kiran ordered from?",
+    "dataset": "demo",
+    "choice": null,
+    "status": "ok",
+    "answer": "Scope: approved orders. Summit Signal; Juniper Wire",
+    "rows": [
+      {
+        "id": "S1",
+        "name": "Summit Signal"
+      },
+      {
+        "id": "S2",
+        "name": "Juniper Wire"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "demo.sqlite",
+      "spec": {
+        "kind": "list",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "demo.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [
+          [
+            "buyer",
+            "B1"
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": "supplier"
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "distinct_suppliers",
+          "operation": "distinct",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        },
+        {
+          "name": "supplier_labels",
+          "operation": "label",
+          "inputs": [
+            "distinct_suppliers"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.supplier_id AS supplier_id \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :list_status AND purchase_orders.approved_on < :snapshot_end AND purchase_orders.buyer_id = :buyer_identity), \ndistinct_suppliers AS \n(SELECT DISTINCT eligible_orders.supplier_id AS id \nFROM eligible_orders)\n SELECT distinct_suppliers.id, suppliers.supplier_name AS name \nFROM distinct_suppliers JOIN suppliers ON distinct_suppliers.id = suppliers.supplier_id ORDER BY distinct_suppliers.id",
+      "bindings": {
+        "snapshot_end": "2027-01-16",
+        "list_status": "APPROVED",
+        "buyer_identity": "B1"
+      },
+      "elapsed_ms": 3.469,
+      "row_count": 2,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2772,
+          "outputTokens": 103,
+          "totalTokens": 2875
+        },
+        "latency_ms": 1036
+      },
+      "tool_arguments": {
+        "kind": "list",
+        "field": "supplier",
+        "filters": {
+          "buyer": "Kiran",
+          "status": "approved"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1206.68,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  },
+  {
+    "id": "all_statuses",
+    "attempt": 1,
+    "question": "List all suppliers on Kiran's orders regardless of order status.",
+    "dataset": "demo",
+    "choice": null,
+    "status": "ok",
+    "answer": "Scope: all order statuses. Summit Signal; Juniper Wire; Fieldstone Components; Harbor Circuit",
+    "rows": [
+      {
+        "id": "S1",
+        "name": "Summit Signal"
+      },
+      {
+        "id": "S2",
+        "name": "Juniper Wire"
+      },
+      {
+        "id": "S3",
+        "name": "Fieldstone Components"
+      },
+      {
+        "id": "S4",
+        "name": "Harbor Circuit"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "demo.sqlite",
+      "spec": {
+        "kind": "list",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "demo.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [
+          [
+            "buyer",
+            "B1"
+          ],
+          [
+            "status",
+            "all"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": "supplier"
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "distinct_suppliers",
+          "operation": "distinct",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        },
+        {
+          "name": "supplier_labels",
+          "operation": "label",
+          "inputs": [
+            "distinct_suppliers"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.supplier_id AS supplier_id \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.buyer_id = :buyer_identity), \ndistinct_suppliers AS \n(SELECT DISTINCT eligible_orders.supplier_id AS id \nFROM eligible_orders)\n SELECT distinct_suppliers.id, suppliers.supplier_name AS name \nFROM distinct_suppliers JOIN suppliers ON distinct_suppliers.id = suppliers.supplier_id ORDER BY distinct_suppliers.id",
+      "bindings": {
+        "snapshot_end": "2027-01-16",
+        "buyer_identity": "B1"
+      },
+      "elapsed_ms": 4.29,
+      "row_count": 4,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2777,
+          "outputTokens": 103,
+          "totalTokens": 2880
+        },
+        "latency_ms": 1056
+      },
+      "tool_arguments": {
+        "kind": "list",
+        "field": "supplier",
+        "filters": {
+          "buyer": "Kiran",
+          "status": "all"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1317.34
+  },
+  {
+    "id": "rejected",
+    "attempt": 1,
+    "question": "Which suppliers appear on Kiran's rejected orders?",
+    "dataset": "demo",
+    "choice": null,
+    "status": "ok",
+    "answer": "Scope: rejected orders. Fieldstone Components",
+    "rows": [
+      {
+        "id": "S3",
+        "name": "Fieldstone Components"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "demo.sqlite",
+      "spec": {
+        "kind": "list",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "demo.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [],
+        "group_by": [],
+        "filters": [
+          [
+            "buyer",
+            "B1"
+          ],
+          [
+            "status",
+            "rejected"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": "supplier"
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "distinct_suppliers",
+          "operation": "distinct",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        },
+        {
+          "name": "supplier_labels",
+          "operation": "label",
+          "inputs": [
+            "distinct_suppliers"
+          ],
+          "key": [
+            "supplier_id"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.supplier_id AS supplier_id \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :list_status AND purchase_orders.buyer_id = :buyer_identity), \ndistinct_suppliers AS \n(SELECT DISTINCT eligible_orders.supplier_id AS id \nFROM eligible_orders)\n SELECT distinct_suppliers.id, suppliers.supplier_name AS name \nFROM distinct_suppliers JOIN suppliers ON distinct_suppliers.id = suppliers.supplier_id ORDER BY distinct_suppliers.id",
+      "bindings": {
+        "snapshot_end": "2027-01-16",
+        "list_status": "REJECTED",
+        "buyer_identity": "B1"
+      },
+      "elapsed_ms": 4.216,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2774,
+          "outputTokens": 103,
+          "totalTokens": 2877
+        },
+        "latency_ms": 996
+      },
+      "tool_arguments": {
+        "kind": "list",
+        "field": "supplier",
+        "filters": {
+          "buyer": "Kiran",
+          "status": "rejected"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1159.47
+  },
+  {
+    "id": "financial",
+    "attempt": 1,
+    "question": "For orders approved in Q4 2026, show approved order value, payments to date and outstanding balance by supplier.",
+    "dataset": "financial",
+    "choice": null,
+    "status": "ok",
+    "answer": "Approved dates: 2026-10-01 to before 2027-01-01\nPosted payments through 2027-01-15; unpaid orders retained\nSummit Signal | Approved order value: $1,500.00 \u00b7 Outstanding balance: $700.00 \u00b7 Posted payments: $800.00\nUSD; as of January 15, 2027.",
+    "rows": [
+      {
+        "supplier": "S1",
+        "approved_order_value": 150000,
+        "outstanding_balance": 70000,
+        "posted_payments": 80000,
+        "supplier_label": "Summit Signal"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "financial.sqlite",
+      "spec": {
+        "kind": "analyze",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "financial.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [
+          "approved_order_value",
+          "outstanding_balance",
+          "posted_payments"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": [
+          [
+            "approved_in",
+            [
+              "2026-10-01",
+              "2027-01-01"
+            ]
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "line_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "orders_with_line_totals",
+          "operation": "join",
+          "inputs": [
+            "eligible_orders",
+            "line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "payment_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "orders_with_line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "per_order",
+          "operation": "left_join",
+          "inputs": [
+            "orders_with_line_totals",
+            "payment_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "grouped",
+          "operation": "aggregate",
+          "inputs": [
+            "per_order"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "label_supplier",
+          "operation": "label",
+          "inputs": [
+            "grouped"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff AND purchase_orders.approved_on >= :approved_in_start AND purchase_orders.approved_on < :approved_in_end), \nline_totals AS \n(SELECT purchase_order_items.po_id AS po_id, sum(purchase_order_items.quantity * purchase_order_items.unit_price_cents) AS ordered_cents \nFROM purchase_order_items JOIN eligible_orders ON purchase_order_items.po_id = eligible_orders.po_id GROUP BY purchase_order_items.po_id), \norders_with_line_totals AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, line_totals.ordered_cents AS ordered_cents \nFROM eligible_orders JOIN line_totals ON eligible_orders.po_id = line_totals.po_id), \npayment_totals AS \n(SELECT payments.po_id AS po_id, sum(payments.amount_cents) AS paid_cents \nFROM payments JOIN orders_with_line_totals ON payments.po_id = orders_with_line_totals.po_id \nWHERE payments.payment_status = :payment_state AND payments.posted_on < :payment_cutoff GROUP BY payments.po_id), \nper_order AS \n(SELECT orders_with_line_totals.po_id AS po_id, orders_with_line_totals.buyer AS buyer, orders_with_line_totals.supplier AS supplier, orders_with_line_totals.department AS department, orders_with_line_totals.ordered_cents AS ordered_cents, coalesce(payment_totals.paid_cents, :coalesce_5) AS paid_cents \nFROM orders_with_line_totals LEFT OUTER JOIN payment_totals ON orders_with_line_totals.po_id = payment_totals.po_id), \ngrouped AS \n(SELECT per_order.supplier AS supplier, count(per_order.po_id) AS _count, coalesce(sum(per_order.ordered_cents), :coalesce_1) AS approved_order_value, coalesce(sum(per_order.ordered_cents), :coalesce_2) - coalesce(sum(per_order.paid_cents), :coalesce_3) AS outstanding_balance, coalesce(sum(per_order.paid_cents), :coalesce_4) AS posted_payments \nFROM per_order GROUP BY per_order.supplier)\n SELECT grouped.supplier, grouped._count, grouped.approved_order_value, grouped.outstanding_balance, grouped.posted_payments, suppliers.supplier_name AS supplier_label \nFROM grouped JOIN suppliers ON grouped.supplier = suppliers.supplier_id ORDER BY grouped.supplier",
+      "bindings": {
+        "coalesce_1": 0,
+        "coalesce_2": 0,
+        "coalesce_3": 0,
+        "coalesce_4": 0,
+        "coalesce_5": 0,
+        "snapshot_end": "2027-01-16",
+        "approval_state": "APPROVED",
+        "approval_cutoff": "2027-01-16",
+        "approved_in_start": "2026-10-01",
+        "approved_in_end": "2027-01-01",
+        "payment_state": "POSTED",
+        "payment_cutoff": "2027-01-16"
+      },
+      "elapsed_ms": 6.909,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2787,
+          "outputTokens": 138,
+          "totalTokens": 2925
+        },
+        "latency_ms": 1072
+      },
+      "tool_arguments": {
+        "kind": "analyze",
+        "metrics": [
+          "approved_order_value",
+          "posted_payments",
+          "outstanding_balance"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": {
+          "approved_in": "2026-Q4"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1231.58
+  },
+  {
+    "id": "financial",
+    "attempt": 2,
+    "question": "For orders approved in Q4 2026, show approved order value, payments to date and outstanding balance by supplier.",
+    "dataset": "financial",
+    "choice": null,
+    "status": "ok",
+    "answer": "Approved dates: 2026-10-01 to before 2027-01-01\nPosted payments through 2027-01-15; unpaid orders retained\nSummit Signal | Approved order value: $1,500.00 \u00b7 Outstanding balance: $700.00 \u00b7 Posted payments: $800.00\nUSD; as of January 15, 2027.",
+    "rows": [
+      {
+        "supplier": "S1",
+        "approved_order_value": 150000,
+        "outstanding_balance": 70000,
+        "posted_payments": 80000,
+        "supplier_label": "Summit Signal"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "financial.sqlite",
+      "spec": {
+        "kind": "analyze",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "financial.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [
+          "approved_order_value",
+          "outstanding_balance",
+          "posted_payments"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": [
+          [
+            "approved_in",
+            [
+              "2026-10-01",
+              "2027-01-01"
+            ]
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "line_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "orders_with_line_totals",
+          "operation": "join",
+          "inputs": [
+            "eligible_orders",
+            "line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "payment_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "orders_with_line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "per_order",
+          "operation": "left_join",
+          "inputs": [
+            "orders_with_line_totals",
+            "payment_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "grouped",
+          "operation": "aggregate",
+          "inputs": [
+            "per_order"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "label_supplier",
+          "operation": "label",
+          "inputs": [
+            "grouped"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff AND purchase_orders.approved_on >= :approved_in_start AND purchase_orders.approved_on < :approved_in_end), \nline_totals AS \n(SELECT purchase_order_items.po_id AS po_id, sum(purchase_order_items.quantity * purchase_order_items.unit_price_cents) AS ordered_cents \nFROM purchase_order_items JOIN eligible_orders ON purchase_order_items.po_id = eligible_orders.po_id GROUP BY purchase_order_items.po_id), \norders_with_line_totals AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, line_totals.ordered_cents AS ordered_cents \nFROM eligible_orders JOIN line_totals ON eligible_orders.po_id = line_totals.po_id), \npayment_totals AS \n(SELECT payments.po_id AS po_id, sum(payments.amount_cents) AS paid_cents \nFROM payments JOIN orders_with_line_totals ON payments.po_id = orders_with_line_totals.po_id \nWHERE payments.payment_status = :payment_state AND payments.posted_on < :payment_cutoff GROUP BY payments.po_id), \nper_order AS \n(SELECT orders_with_line_totals.po_id AS po_id, orders_with_line_totals.buyer AS buyer, orders_with_line_totals.supplier AS supplier, orders_with_line_totals.department AS department, orders_with_line_totals.ordered_cents AS ordered_cents, coalesce(payment_totals.paid_cents, :coalesce_5) AS paid_cents \nFROM orders_with_line_totals LEFT OUTER JOIN payment_totals ON orders_with_line_totals.po_id = payment_totals.po_id), \ngrouped AS \n(SELECT per_order.supplier AS supplier, count(per_order.po_id) AS _count, coalesce(sum(per_order.ordered_cents), :coalesce_1) AS approved_order_value, coalesce(sum(per_order.ordered_cents), :coalesce_2) - coalesce(sum(per_order.paid_cents), :coalesce_3) AS outstanding_balance, coalesce(sum(per_order.paid_cents), :coalesce_4) AS posted_payments \nFROM per_order GROUP BY per_order.supplier)\n SELECT grouped.supplier, grouped._count, grouped.approved_order_value, grouped.outstanding_balance, grouped.posted_payments, suppliers.supplier_name AS supplier_label \nFROM grouped JOIN suppliers ON grouped.supplier = suppliers.supplier_id ORDER BY grouped.supplier",
+      "bindings": {
+        "coalesce_1": 0,
+        "coalesce_2": 0,
+        "coalesce_3": 0,
+        "coalesce_4": 0,
+        "coalesce_5": 0,
+        "snapshot_end": "2027-01-16",
+        "approval_state": "APPROVED",
+        "approval_cutoff": "2027-01-16",
+        "approved_in_start": "2026-10-01",
+        "approved_in_end": "2027-01-01",
+        "payment_state": "POSTED",
+        "payment_cutoff": "2027-01-16"
+      },
+      "elapsed_ms": 4.345,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2787,
+          "outputTokens": 138,
+          "totalTokens": 2925
+        },
+        "latency_ms": 1205
+      },
+      "tool_arguments": {
+        "kind": "analyze",
+        "metrics": [
+          "approved_order_value",
+          "posted_payments",
+          "outstanding_balance"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": {
+          "approved_in": "2026-Q4"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1363.52,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  },
+  {
+    "id": "financial",
+    "attempt": 3,
+    "question": "For orders approved in Q4 2026, show approved order value, payments to date and outstanding balance by supplier.",
+    "dataset": "financial",
+    "choice": null,
+    "status": "ok",
+    "answer": "Approved dates: 2026-10-01 to before 2027-01-01\nPosted payments through 2027-01-15; unpaid orders retained\nSummit Signal | Approved order value: $1,500.00 \u00b7 Outstanding balance: $700.00 \u00b7 Posted payments: $800.00\nUSD; as of January 15, 2027.",
+    "rows": [
+      {
+        "supplier": "S1",
+        "approved_order_value": 150000,
+        "outstanding_balance": 70000,
+        "posted_payments": 80000,
+        "supplier_label": "Summit Signal"
+      }
+    ],
+    "trace": {
+      "mode": "live_bedrock",
+      "dataset": "financial.sqlite",
+      "spec": {
+        "kind": "analyze",
+        "context": [
+          "procurement.v1",
+          "2027-01-15",
+          "USD",
+          "financial.sqlite",
+          "synthetic-demo",
+          "sqlite",
+          "63b47821a084666f"
+        ],
+        "metrics": [
+          "approved_order_value",
+          "outstanding_balance",
+          "posted_payments"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": [
+          [
+            "approved_in",
+            [
+              "2026-10-01",
+              "2027-01-01"
+            ]
+          ],
+          [
+            "status",
+            "approved"
+          ]
+        ],
+        "sort": [],
+        "limit": null,
+        "entity": null,
+        "name": null,
+        "identity": null,
+        "attributes": [],
+        "field": null
+      },
+      "plan": [
+        {
+          "name": "eligible_orders",
+          "operation": "filter",
+          "inputs": [],
+          "key": [
+            "po_id"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "line_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "eligible_orders"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "orders_with_line_totals",
+          "operation": "join",
+          "inputs": [
+            "eligible_orders",
+            "line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_lines"
+        },
+        {
+          "name": "payment_totals",
+          "operation": "aggregate",
+          "inputs": [
+            "orders_with_line_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "per_order",
+          "operation": "left_join",
+          "inputs": [
+            "orders_with_line_totals",
+            "payment_totals"
+          ],
+          "key": [
+            "po_id"
+          ],
+          "relationship": "order_payments"
+        },
+        {
+          "name": "grouped",
+          "operation": "aggregate",
+          "inputs": [
+            "per_order"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": null
+        },
+        {
+          "name": "label_supplier",
+          "operation": "label",
+          "inputs": [
+            "grouped"
+          ],
+          "key": [
+            "supplier"
+          ],
+          "relationship": "order_supplier"
+        }
+      ],
+      "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff AND purchase_orders.approved_on >= :approved_in_start AND purchase_orders.approved_on < :approved_in_end), \nline_totals AS \n(SELECT purchase_order_items.po_id AS po_id, sum(purchase_order_items.quantity * purchase_order_items.unit_price_cents) AS ordered_cents \nFROM purchase_order_items JOIN eligible_orders ON purchase_order_items.po_id = eligible_orders.po_id GROUP BY purchase_order_items.po_id), \norders_with_line_totals AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, line_totals.ordered_cents AS ordered_cents \nFROM eligible_orders JOIN line_totals ON eligible_orders.po_id = line_totals.po_id), \npayment_totals AS \n(SELECT payments.po_id AS po_id, sum(payments.amount_cents) AS paid_cents \nFROM payments JOIN orders_with_line_totals ON payments.po_id = orders_with_line_totals.po_id \nWHERE payments.payment_status = :payment_state AND payments.posted_on < :payment_cutoff GROUP BY payments.po_id), \nper_order AS \n(SELECT orders_with_line_totals.po_id AS po_id, orders_with_line_totals.buyer AS buyer, orders_with_line_totals.supplier AS supplier, orders_with_line_totals.department AS department, orders_with_line_totals.ordered_cents AS ordered_cents, coalesce(payment_totals.paid_cents, :coalesce_5) AS paid_cents \nFROM orders_with_line_totals LEFT OUTER JOIN payment_totals ON orders_with_line_totals.po_id = payment_totals.po_id), \ngrouped AS \n(SELECT per_order.supplier AS supplier, count(per_order.po_id) AS _count, coalesce(sum(per_order.ordered_cents), :coalesce_1) AS approved_order_value, coalesce(sum(per_order.ordered_cents), :coalesce_2) - coalesce(sum(per_order.paid_cents), :coalesce_3) AS outstanding_balance, coalesce(sum(per_order.paid_cents), :coalesce_4) AS posted_payments \nFROM per_order GROUP BY per_order.supplier)\n SELECT grouped.supplier, grouped._count, grouped.approved_order_value, grouped.outstanding_balance, grouped.posted_payments, suppliers.supplier_name AS supplier_label \nFROM grouped JOIN suppliers ON grouped.supplier = suppliers.supplier_id ORDER BY grouped.supplier",
+      "bindings": {
+        "coalesce_1": 0,
+        "coalesce_2": 0,
+        "coalesce_3": 0,
+        "coalesce_4": 0,
+        "coalesce_5": 0,
+        "snapshot_end": "2027-01-16",
+        "approval_state": "APPROVED",
+        "approval_cutoff": "2027-01-16",
+        "approved_in_start": "2026-10-01",
+        "approved_in_end": "2027-01-01",
+        "payment_state": "POSTED",
+        "payment_cutoff": "2027-01-16"
+      },
+      "elapsed_ms": 8.31,
+      "row_count": 1,
+      "provider": {
+        "model": "us.anthropic.claude-sonnet-4-6",
+        "stop_reason": "tool_use",
+        "tool_count": 1,
+        "usage": {
+          "inputTokens": 2787,
+          "outputTokens": 138,
+          "totalTokens": 2925
+        },
+        "latency_ms": 1091
+      },
+      "tool_arguments": {
+        "kind": "analyze",
+        "metrics": [
+          "approved_order_value",
+          "posted_payments",
+          "outstanding_balance"
+        ],
+        "group_by": [
+          "supplier"
+        ],
+        "filters": {
+          "approved_in": "2026-Q4"
+        }
+      }
+    },
+    "passed": true,
+    "elapsed_ms": 1348.97,
+    "comparison": {
+      "spec": true,
+      "plan": true,
+      "sql_bindings": true,
+      "rows": true
+    }
+  }
+]

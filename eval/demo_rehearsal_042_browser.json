@@ -1,0 +1,305 @@
+{
+  "created_at": "2026-12-24T06:08:28.237097+00:00",
+  "source": "Actual MacBook browser UI, separate session, observed rendered evidence. Summary transcription, not raw provider logs.",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "checks": [
+    {
+      "step": 1,
+      "dataset": "financial.sqlite",
+      "question": "Where is Kiran from?",
+      "mode": "clarify",
+      "answer": "Do you mean current residence? Birthplace is not available.",
+      "provider_latency_ms": null,
+      "total_tokens": null,
+      "database_elapsed_ms": null,
+      "observed": {
+        "choices": [
+          "Current residence",
+          "Birthplace or origin"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 2,
+      "dataset": "financial.sqlite",
+      "question": "Select Current residence",
+      "mode": "live_bedrock",
+      "answer": "residence: San Ramon, California, US",
+      "provider_latency_ms": 1067,
+      "total_tokens": 2891,
+      "database_elapsed_ms": 2.31,
+      "observed": {
+        "identity": "B1",
+        "attributes": [
+          "residence"
+        ],
+        "rows": [
+          {
+            "residence": "San Ramon, California, US"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 3,
+      "dataset": "financial.sqlite",
+      "question": "How many years of experience does Kiran have?",
+      "mode": "live_bedrock",
+      "answer": "years of experience: 20",
+      "provider_latency_ms": 1015,
+      "total_tokens": 2889,
+      "database_elapsed_ms": 2.695,
+      "observed": {
+        "identity": "B1",
+        "attributes": [
+          "years_of_experience"
+        ],
+        "rows": [
+          {
+            "years_of_experience": 20
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 4,
+      "dataset": "financial.sqlite",
+      "question": "For orders approved in Q4 2026, show approved order value, payments to date and outstanding balance by supplier.",
+      "mode": "live_bedrock",
+      "answer": "Summit Signal: USD 1500 approved, 800 paid, 700 outstanding",
+      "provider_latency_ms": 1193,
+      "total_tokens": 2925,
+      "database_elapsed_ms": 13.009,
+      "observed": {
+        "group_by": "supplier",
+        "approved_in": [
+          "2026-10-01",
+          "2027-01-01"
+        ],
+        "status": "approved",
+        "payment_cutoff_exclusive": "2027-01-16",
+        "rows": [
+          {
+            "supplier": "S1",
+            "approved_order_value": 150000,
+            "posted_payments": 80000,
+            "outstanding_balance": 70000
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 5,
+      "dataset": "financial.sqlite",
+      "question": "Ask again",
+      "mode": "live_bedrock",
+      "answer": "Summit Signal: USD 1500 approved, 800 paid, 700 outstanding",
+      "provider_latency_ms": 1039,
+      "total_tokens": 2925,
+      "database_elapsed_ms": 13.19,
+      "observed": {
+        "comparison": {
+          "spec": true,
+          "plan": true,
+          "sql": true,
+          "bindings": true,
+          "rows": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "step": 6,
+      "dataset": "financial.sqlite",
+      "question": "Rerun validated query",
+      "mode": "deterministic_rerun",
+      "answer": "Summit Signal: USD 1500 approved, 800 paid, 700 outstanding",
+      "provider_latency_ms": null,
+      "total_tokens": null,
+      "database_elapsed_ms": 3.509,
+      "observed": {
+        "comparison": {
+          "spec": true,
+          "plan": true,
+          "sql": true,
+          "bindings": true,
+          "rows": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "step": 7,
+      "dataset": "financial.sqlite",
+      "question": "How much was paid during Q4 2026?",
+      "mode": "live_bedrock",
+      "answer": "USD 500 posted during Q4",
+      "provider_latency_ms": 999,
+      "total_tokens": 2879,
+      "database_elapsed_ms": 5.03,
+      "observed": {
+        "posted_in": [
+          "2026-10-01",
+          "2027-01-01"
+        ],
+        "rows": [
+          {
+            "posted_payments": 50000
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 8,
+      "dataset": "financial_plus_25.sqlite",
+      "question": "Repeat exact question 4",
+      "mode": "live_bedrock",
+      "answer": "Summit Signal: USD 1500 approved, 825 paid, 675 outstanding",
+      "provider_latency_ms": 1138,
+      "total_tokens": 2925,
+      "database_elapsed_ms": 11.452,
+      "observed": {
+        "group_by": "supplier",
+        "approved_in": [
+          "2026-10-01",
+          "2027-01-01"
+        ],
+        "status": "approved",
+        "rows": [
+          {
+            "supplier": "S1",
+            "approved_order_value": 150000,
+            "posted_payments": 82500,
+            "outstanding_balance": 67500
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 9,
+      "dataset": "ranking.sqlite",
+      "question": "Rank the top five suppliers by approved value of Engineering orders above $5,000 in Q4 2026.",
+      "mode": "live_bedrock",
+      "answer": "Summit Signal and Harbor Circuit: USD 10600 each",
+      "provider_latency_ms": 1498,
+      "total_tokens": 2991,
+      "database_elapsed_ms": 11.835,
+      "observed": {
+        "group_by": "supplier",
+        "department": "engineering",
+        "operator": "gt",
+        "threshold_cents": 500000,
+        "limit": 5,
+        "approved_in": [
+          "2026-10-01",
+          "2027-01-01"
+        ],
+        "rows": [
+          {
+            "supplier": "S1",
+            "approved_order_value": 1060000
+          },
+          {
+            "supplier": "S4",
+            "approved_order_value": 1060000
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 10,
+      "dataset": "ranking.sqlite",
+      "question": "Rank the top five buyers by approved value of Engineering orders above $5,000 in Q4 2026.",
+      "mode": "live_bedrock",
+      "answer": "Dana Park USD 15700; Kiran Mehta USD 5500",
+      "provider_latency_ms": 1452,
+      "total_tokens": 2991,
+      "database_elapsed_ms": 12.35,
+      "observed": {
+        "group_by": "buyer",
+        "department": "engineering",
+        "operator": "gt",
+        "threshold_cents": 500000,
+        "limit": 5,
+        "approved_in": [
+          "2026-10-01",
+          "2027-01-01"
+        ],
+        "rows": [
+          {
+            "buyer": "B2",
+            "approved_order_value": 1570000
+          },
+          {
+            "buyer": "B1",
+            "approved_order_value": 550000
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 11,
+      "dataset": "financial.sqlite",
+      "question": "How much was paid specifically for cables in Q4 2026?",
+      "mode": "live_bedrock",
+      "answer": "Payments are recorded per order; there is no per-product or category allocation rule.",
+      "provider_latency_ms": 678,
+      "total_tokens": 2790,
+      "database_elapsed_ms": null,
+      "observed": {
+        "tool_count": 0,
+        "compiled_statement": null
+      },
+      "passed": true
+    },
+    {
+      "step": 12,
+      "dataset": "financial.sqlite",
+      "question": "Where does Alex live?",
+      "mode": "live_bedrock",
+      "answer": "Which matching entity did you mean?",
+      "provider_latency_ms": 1003,
+      "total_tokens": 2877,
+      "database_elapsed_ms": null,
+      "observed": {
+        "choices": [
+          "Alex Rivera \u00b7 Engineering",
+          "Alex Chen \u00b7 Purchasing"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "step": 13,
+      "dataset": "financial.sqlite",
+      "question": "Confirm Alex Rivera",
+      "mode": "confirmed_selection",
+      "answer": "residence: San Diego, California, US",
+      "provider_latency_ms": null,
+      "total_tokens": null,
+      "database_elapsed_ms": 1.692,
+      "observed": {
+        "selected_id": "B3",
+        "rows": [
+          {
+            "residence": "San Diego, California, US"
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "live_model_calls": 10,
+  "provider_latency_median_ms": 1053.0,
+  "total_provider_tokens": 29083
+}

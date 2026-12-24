@@ -1,0 +1,386 @@
+{
+  "mode": "live_bedrock",
+  "checks": [
+    {
+      "question": "Where is Kiran from?",
+      "passed": true,
+      "status": "ok",
+      "answer": "According to the available records, the employee currently lives in San Ramon, California, United States.",
+      "rows": [
+        {
+          "residence": "San Ramon, California, US"
+        }
+      ],
+      "trace": {
+        "mode": "live_bedrock",
+        "dataset": "financial.sqlite",
+        "spec": {
+          "kind": "lookup",
+          "context": [
+            "procurement.v1",
+            "2027-01-15",
+            "USD",
+            "financial.sqlite",
+            "synthetic-demo",
+            "sqlite",
+            "63b47821a084666f"
+          ],
+          "metrics": [],
+          "group_by": [],
+          "filters": [],
+          "sort": [],
+          "limit": null,
+          "entity": "employee",
+          "name": null,
+          "identity": "B1",
+          "attributes": [
+            "residence"
+          ],
+          "field": null
+        },
+        "plan": [
+          {
+            "name": "employee_facts",
+            "operation": "lookup",
+            "inputs": [],
+            "key": [
+              "id"
+            ],
+            "relationship": null
+          }
+        ],
+        "sql": "SELECT employees.current_city AS residence_0, employees.current_region AS residence_1, employees.current_country AS residence_2 \nFROM employees \nWHERE employees.employee_id = :identity",
+        "bindings": {
+          "identity": "B1"
+        },
+        "elapsed_ms": 3.256,
+        "row_count": 1,
+        "provider": {
+          "model": "us.anthropic.claude-sonnet-4-6",
+          "stop_reason": "tool_use",
+          "tool_count": 1,
+          "usage": {
+            "inputTokens": 2815,
+            "outputTokens": 111,
+            "totalTokens": 2926
+          },
+          "latency_ms": 1054
+        },
+        "tool_arguments": {
+          "kind": "lookup",
+          "entity": "employee",
+          "name": "Kiran",
+          "attributes": [
+            "residence"
+          ]
+        }
+      }
+    },
+    {
+      "question": "Where does Kiran live?",
+      "passed": true,
+      "status": "ok",
+      "answer": "According to the available records, the employee currently lives in San Ramon, California, United States.",
+      "rows": [
+        {
+          "residence": "San Ramon, California, US"
+        }
+      ],
+      "trace": {
+        "mode": "live_bedrock",
+        "dataset": "financial.sqlite",
+        "spec": {
+          "kind": "lookup",
+          "context": [
+            "procurement.v1",
+            "2027-01-15",
+            "USD",
+            "financial.sqlite",
+            "synthetic-demo",
+            "sqlite",
+            "63b47821a084666f"
+          ],
+          "metrics": [],
+          "group_by": [],
+          "filters": [],
+          "sort": [],
+          "limit": null,
+          "entity": "employee",
+          "name": null,
+          "identity": "B1",
+          "attributes": [
+            "residence"
+          ],
+          "field": null
+        },
+        "plan": [
+          {
+            "name": "employee_facts",
+            "operation": "lookup",
+            "inputs": [],
+            "key": [
+              "id"
+            ],
+            "relationship": null
+          }
+        ],
+        "sql": "SELECT employees.current_city AS residence_0, employees.current_region AS residence_1, employees.current_country AS residence_2 \nFROM employees \nWHERE employees.employee_id = :identity",
+        "bindings": {
+          "identity": "B1"
+        },
+        "elapsed_ms": 2.705,
+        "row_count": 1,
+        "provider": {
+          "model": "us.anthropic.claude-sonnet-4-6",
+          "stop_reason": "tool_use",
+          "tool_count": 1,
+          "usage": {
+            "inputTokens": 2811,
+            "outputTokens": 111,
+            "totalTokens": 2922
+          },
+          "latency_ms": 990
+        },
+        "tool_arguments": {
+          "kind": "lookup",
+          "entity": "employee",
+          "name": "Kiran",
+          "attributes": [
+            "residence"
+          ]
+        }
+      }
+    },
+    {
+      "question": "Where was Kiran born?",
+      "passed": true,
+      "status": "unsupported",
+      "answer": "Birthplace or origin is not recorded in this dataset. Current residence is available.",
+      "rows": [],
+      "trace": {
+        "mode": "live_bedrock"
+      }
+    },
+    {
+      "question": "Where does Alex live?",
+      "passed": true,
+      "status": "clarify",
+      "answer": "Which matching entity did you mean?",
+      "rows": [
+        {
+          "id": "B3",
+          "name": "Alex Rivera",
+          "department": "Engineering"
+        },
+        {
+          "id": "B4",
+          "name": "Alex Chen",
+          "department": "Purchasing"
+        }
+      ],
+      "trace": {
+        "mode": "live_bedrock",
+        "dataset": "financial.sqlite",
+        "provider": {
+          "model": "us.anthropic.claude-sonnet-4-6",
+          "stop_reason": "tool_use",
+          "tool_count": 1,
+          "usage": {
+            "inputTokens": 2809,
+            "outputTokens": 109,
+            "totalTokens": 2918
+          },
+          "latency_ms": 1047
+        },
+        "tool_arguments": {
+          "kind": "lookup",
+          "entity": "employee",
+          "name": "Alex",
+          "attributes": [
+            "residence"
+          ]
+        }
+      }
+    },
+    {
+      "question": "For orders approved in Q4 2026, show approved order value, payments to date and outstanding balance by supplier.",
+      "passed": true,
+      "status": "ok",
+      "answer": "Approved dates: 2026-10-01 to before 2027-01-01\nPosted payments through 2027-01-15; unpaid orders retained\nSummit Signal | Approved order value: $1,500.00 \u00b7 Outstanding balance: $700.00 \u00b7 Posted payments: $800.00\nUSD; as of January 15, 2027.",
+      "rows": [
+        {
+          "supplier": "S1",
+          "approved_order_value": 150000,
+          "outstanding_balance": 70000,
+          "posted_payments": 80000,
+          "supplier_label": "Summit Signal"
+        }
+      ],
+      "trace": {
+        "mode": "live_bedrock",
+        "dataset": "financial.sqlite",
+        "spec": {
+          "kind": "analyze",
+          "context": [
+            "procurement.v1",
+            "2027-01-15",
+            "USD",
+            "financial.sqlite",
+            "synthetic-demo",
+            "sqlite",
+            "63b47821a084666f"
+          ],
+          "metrics": [
+            "approved_order_value",
+            "outstanding_balance",
+            "posted_payments"
+          ],
+          "group_by": [
+            "supplier"
+          ],
+          "filters": [
+            [
+              "approved_in",
+              [
+                "2026-10-01",
+                "2027-01-01"
+              ]
+            ],
+            [
+              "status",
+              "approved"
+            ]
+          ],
+          "sort": [],
+          "limit": null,
+          "entity": null,
+          "name": null,
+          "identity": null,
+          "attributes": [],
+          "field": null
+        },
+        "plan": [
+          {
+            "name": "eligible_orders",
+            "operation": "filter",
+            "inputs": [],
+            "key": [
+              "po_id"
+            ],
+            "relationship": null
+          },
+          {
+            "name": "line_totals",
+            "operation": "aggregate",
+            "inputs": [
+              "eligible_orders"
+            ],
+            "key": [
+              "po_id"
+            ],
+            "relationship": "order_lines"
+          },
+          {
+            "name": "orders_with_line_totals",
+            "operation": "join",
+            "inputs": [
+              "eligible_orders",
+              "line_totals"
+            ],
+            "key": [
+              "po_id"
+            ],
+            "relationship": "order_lines"
+          },
+          {
+            "name": "payment_totals",
+            "operation": "aggregate",
+            "inputs": [
+              "orders_with_line_totals"
+            ],
+            "key": [
+              "po_id"
+            ],
+            "relationship": "order_payments"
+          },
+          {
+            "name": "per_order",
+            "operation": "left_join",
+            "inputs": [
+              "orders_with_line_totals",
+              "payment_totals"
+            ],
+            "key": [
+              "po_id"
+            ],
+            "relationship": "order_payments"
+          },
+          {
+            "name": "grouped",
+            "operation": "aggregate",
+            "inputs": [
+              "per_order"
+            ],
+            "key": [
+              "supplier"
+            ],
+            "relationship": null
+          },
+          {
+            "name": "label_supplier",
+            "operation": "label",
+            "inputs": [
+              "grouped"
+            ],
+            "key": [
+              "supplier"
+            ],
+            "relationship": "order_supplier"
+          }
+        ],
+        "sql": "WITH eligible_orders AS \n(SELECT purchase_orders.po_id AS po_id, purchase_orders.buyer_id AS buyer, purchase_orders.supplier_id AS supplier, purchase_orders.ordering_department AS department \nFROM purchase_orders \nWHERE purchase_orders.created_on < :snapshot_end AND purchase_orders.approval_status = :approval_state AND purchase_orders.approved_on < :approval_cutoff AND purchase_orders.approved_on >= :approved_in_start AND purchase_orders.approved_on < :approved_in_end), \nline_totals AS \n(SELECT purchase_order_items.po_id AS po_id, sum(purchase_order_items.quantity * purchase_order_items.unit_price_cents) AS ordered_cents \nFROM purchase_order_items JOIN eligible_orders ON purchase_order_items.po_id = eligible_orders.po_id GROUP BY purchase_order_items.po_id), \norders_with_line_totals AS \n(SELECT eligible_orders.po_id AS po_id, eligible_orders.buyer AS buyer, eligible_orders.supplier AS supplier, eligible_orders.department AS department, line_totals.ordered_cents AS ordered_cents \nFROM eligible_orders JOIN line_totals ON eligible_orders.po_id = line_totals.po_id), \npayment_totals AS \n(SELECT payments.po_id AS po_id, sum(payments.amount_cents) AS paid_cents \nFROM payments JOIN orders_with_line_totals ON payments.po_id = orders_with_line_totals.po_id \nWHERE payments.payment_status = :payment_state AND payments.posted_on < :payment_cutoff GROUP BY payments.po_id), \nper_order AS \n(SELECT orders_with_line_totals.po_id AS po_id, orders_with_line_totals.buyer AS buyer, orders_with_line_totals.supplier AS supplier, orders_with_line_totals.department AS department, orders_with_line_totals.ordered_cents AS ordered_cents, coalesce(payment_totals.paid_cents, :coalesce_5) AS paid_cents \nFROM orders_with_line_totals LEFT OUTER JOIN payment_totals ON orders_with_line_totals.po_id = payment_totals.po_id), \ngrouped AS \n(SELECT per_order.supplier AS supplier, count(per_order.po_id) AS _count, coalesce(sum(per_order.ordered_cents), :coalesce_1) AS approved_order_value, coalesce(sum(per_order.ordered_cents), :coalesce_2) - coalesce(sum(per_order.paid_cents), :coalesce_3) AS outstanding_balance, coalesce(sum(per_order.paid_cents), :coalesce_4) AS posted_payments \nFROM per_order GROUP BY per_order.supplier)\n SELECT grouped.supplier, grouped._count, grouped.approved_order_value, grouped.outstanding_balance, grouped.posted_payments, suppliers.supplier_name AS supplier_label \nFROM grouped JOIN suppliers ON grouped.supplier = suppliers.supplier_id ORDER BY grouped.supplier",
+        "bindings": {
+          "coalesce_1": 0,
+          "coalesce_2": 0,
+          "coalesce_3": 0,
+          "coalesce_4": 0,
+          "coalesce_5": 0,
+          "snapshot_end": "2027-01-16",
+          "approval_state": "APPROVED",
+          "approval_cutoff": "2027-01-16",
+          "approved_in_start": "2026-10-01",
+          "approved_in_end": "2027-01-01",
+          "payment_state": "POSTED",
+          "payment_cutoff": "2027-01-16"
+        },
+        "elapsed_ms": 7.34,
+        "row_count": 1,
+        "provider": {
+          "model": "us.anthropic.claude-sonnet-4-6",
+          "stop_reason": "tool_use",
+          "tool_count": 1,
+          "usage": {
+            "inputTokens": 2828,
+            "outputTokens": 138,
+            "totalTokens": 2966
+          },
+          "latency_ms": 1097
+        },
+        "tool_arguments": {
+          "kind": "analyze",
+          "metrics": [
+            "approved_order_value",
+            "posted_payments",
+            "outstanding_balance"
+          ],
+          "group_by": [
+            "supplier"
+          ],
+          "filters": {
+            "approved_in": "2026-Q4"
+          }
+        }
+      }
+    }
+  ]
+}

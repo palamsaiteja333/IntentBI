@@ -1,0 +1,102 @@
+/* Graphite. app.py supplies the active palette for this session. */
+html, body, [data-testid="stApp"], [data-testid="stHeader"] {
+    background: var(--ib-page);
+    color: var(--ib-ink);
+}
+[data-testid="stApp"] {
+    background: radial-gradient(ellipse at 50% 0%, var(--ib-wash), transparent 55%), var(--ib-page);
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stAppDeployButton"], [data-testid="stHeaderActionElements"] { display:none !important; }
+.stMainBlockContainer { max-width:1060px; padding-top:clamp(.625rem, 2vh, 1.5rem); }
+.stMainBlockContainer > [data-testid="stVerticalBlock"],
+[data-testid="stForm"] > [data-testid="stVerticalBlock"] { gap:.75rem; }
+.intentbi-header { text-align:center; padding-bottom:.25rem; }
+.intentbi-header h1 {
+    color:var(--ib-brand); font-size:clamp(2.6rem,5vw,3.6rem);
+    line-height:1.15; margin:0 0 .25rem; font-weight:750; letter-spacing:-0.045em;
+}
+.intentbi-header p { font-size:1.12rem; color:var(--ib-muted); margin:0; }
+
+/* Question form, dataset selector and clarification fields. */
+[data-testid="stForm"] {
+    padding-block:.75rem;
+    background:var(--ib-panel); border:1px solid var(--ib-edge); border-radius:16px;
+    box-shadow:0 8px 28px rgb(0 0 0 / 5%);
+}
+.stMain :is([data-testid="stWidgetLabel"], [data-testid="stMarkdownContainer"], [data-testid="stSpinner"]),
+[data-testid="stMainMenuButton"] { color:var(--ib-ink); }
+.stMain :is([data-testid="InputInstructions"], [data-testid="stCaptionContainer"]) { color:var(--ib-muted); }
+[data-testid="stTextAreaRootElement"], .stSelectbox [role="group"],
+.stSelectbox div:has(> input[role="combobox"]) {
+    background:var(--ib-field); border-color:var(--ib-line); color:var(--ib-ink);
+}
+[data-testid="stTextAreaRootElement"]:focus-within, .stSelectbox [role="group"]:focus-within,
+.stSelectbox div:has(> input[role="combobox"]:focus) { border-color:var(--ib-action); }
+.stTextArea textarea, .stSelectbox :is(input,button) {
+    color:var(--ib-ink); background:transparent; caret-color:var(--ib-ink);
+}
+.stTextArea textarea { line-height:1.55; }
+.stTextArea textarea::placeholder, .stSelectbox input::placeholder { color:var(--ib-muted); opacity:1; }
+[data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stSelectboxVirtualDropdown"] :is([role="listbox"],[role="option"]) {
+    background:var(--ib-panel); color:var(--ib-ink); border-color:var(--ib-line);
+}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:is(:hover,[data-focused],[aria-selected="true"]) {
+    background:var(--ib-edge); color:var(--ib-ink);
+}
+
+/* Actions and the persistent day/night control. */
+.stButton button, .stExpander summary {
+    background:var(--ib-panel); color:var(--ib-ink); border-color:var(--ib-line);
+}
+.stButton button:hover, .stExpander summary:hover {
+    background:var(--ib-edge); color:var(--ib-ink); border-color:var(--ib-muted);
+}
+[data-testid="stFormSubmitButton"] button {
+    border-radius:10px; background:var(--ib-action); color:var(--ib-on-action);
+    border-color:var(--ib-action);
+}
+[data-testid="stFormSubmitButton"] button:hover {
+    background:color-mix(in srgb, var(--ib-action) 85%, var(--ib-panel));
+    color:var(--ib-on-action); border-color:var(--ib-action);
+}
+.stMain :is(button,summary) [data-testid="stMarkdownContainer"] { color:inherit; }
+.stMain :is(button,summary):focus-visible { outline:2px solid var(--ib-muted); outline-offset:2px; }
+.st-key-intentbi_theme {
+    position:fixed; top:12px; right:36px; z-index:1000001; width:40px !important; margin:0;
+}
+.st-key-intentbi_theme button {
+    border-radius:50%; width:38px; height:38px; min-height:38px; padding:0;
+    border:1px solid var(--ib-line); background:transparent; color:var(--ib-icon);
+}
+.st-key-intentbi_theme button:is(:hover,:active) {
+    color:var(--ib-icon); background:var(--ib-edge); border-color:var(--ib-muted);
+}
+.st-key-intentbi_theme button p { font-size:23px; line-height:1; }
+
+/* Streamlit exposes the alert kind on the content inside the painted box. */
+.stAlert [data-testid="stAlertContainer"] { color:var(--ib-ink); background:var(--ib-edge); }
+.stAlert [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {
+    color:var(--ib-answer-text); background:var(--ib-answer);
+}
+.stAlert [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+    color:var(--ib-warning-text); background:var(--ib-warning);
+}
+.stAlert [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+    color:var(--ib-error-text); background:var(--ib-error);
+}
+.stAlert [data-testid="stAlertContainer"] :is(div,p) { color:inherit; }
+
+/* The data grid draws its own pixels. Limit its color adjustment to that canvas. */
+[data-testid="stDataFrame"] canvas { filter:var(--ib-grid); }
+.stTable :is(table,th,td), .stExpander > div, .stExpander details {
+    background:var(--ib-panel); color:var(--ib-ink); border-color:var(--ib-line);
+}
+.stTable th, .stExpander .stCode, .stExpander .stCode :is(pre,code), .stExpander .react-json-view {
+    background:var(--ib-field) !important; color:var(--ib-ink) !important;
+}
+.stExpander .react-json-view span, .stExpander .stCode span { color:var(--ib-ink) !important; }
+.stExpander .react-json-view .object-key, .stExpander .stCode .token.keyword {
+    color:var(--ib-muted) !important;
+}

@@ -1,0 +1,63 @@
+revision: procurement.v1
+currency: USD
+snapshot: '2027-01-15'
+timezone: America/Toronto
+metrics:
+  approved_order_value:
+    public: {label: Approved order value, unit: USD, group_by: [supplier, buyer, department, order]}
+    private: {reduce: sum, dependencies: [ordered_cents], approved_only: true}
+  approved_line_value:
+    public: {label: Approved matching line value, unit: USD, group_by: [supplier, buyer, department, order, product, category]}
+    private: {reduce: sum, dependencies: [line_cents], approved_only: true}
+  posted_payments:
+    public: {label: Posted payments, unit: USD, group_by: [supplier, buyer, department, order]}
+    private: {reduce: sum, dependencies: [paid_cents], approved_only: true}
+  outstanding_balance:
+    public: {label: Outstanding balance, unit: USD, group_by: [supplier, buyer, department, order]}
+    private: {reduce: difference, dependencies: [ordered_cents, paid_cents], approved_only: true}
+  order_count:
+    public: {label: Purchase order count, unit: count, group_by: [supplier, buyer, department, order]}
+    private: {reduce: count, dependencies: [], approved_only: false}
+  average_order_value:
+    public: {label: Average order value, unit: USD, group_by: [supplier, buyer, department, order]}
+    private: {reduce: average, dependencies: [ordered_cents], approved_only: true}
+  smallest_order_value:
+    public: {label: Smallest approved order, unit: USD, group_by: [supplier, buyer, department, order]}
+    private: {reduce: min, dependencies: [ordered_cents], approved_only: true}
+  largest_order_value:
+    public: {label: Largest approved order, unit: USD, group_by: [supplier, buyer, department, order]}
+    private: {reduce: max, dependencies: [ordered_cents], approved_only: true}
+relationships:
+  order_buyer: {parent_key: employees.employee_id, child_key: purchase_orders.buyer_id, children_per_parent: zero_or_many}
+  order_supplier: {parent_key: suppliers.supplier_id, child_key: purchase_orders.supplier_id, children_per_parent: zero_or_many}
+  order_lines: {parent_key: purchase_orders.po_id, child_key: purchase_order_items.po_id, children_per_parent: one_or_many}
+  line_product: {parent_key: products.product_id, child_key: purchase_order_items.product_id, children_per_parent: zero_or_many}
+  order_payments: {parent_key: purchase_orders.po_id, child_key: payments.po_id, children_per_parent: zero_or_many}
+sources:
+  employee: {table: employees, key: employee_id, first_name: first_name, last_name: last_name, department: department, residence: [current_city, current_region, current_country], years_of_experience: experience_years}
+  supplier: {table: suppliers, key: supplier_id, name: supplier_name, registered_location: [city, region, country]}
+  order: {table: purchase_orders, key: po_id, buyer: buyer_id, supplier: supplier_id, department: ordering_department, created_in: created_on, approved_in: approved_on, status: approval_status}
+  line: {table: purchase_order_items, key: [po_id, line_no], order: po_id, product: product_id, quantity: quantity, price: unit_price_cents}
+  payment: {table: payments, key: payment_id, order: po_id, amount: amount_cents, status: payment_status, posted_in: posted_on}
+  product: {table: products, key: product_id, name: product_name, category: category}
+# Public business vocabulary only. Physical mappings remain in sources above.
+public_lookup_attributes:
+  employee:
+    residence: Current city, region and country of residence
+    years_of_experience: Recorded years of experience
+    current_department: Current department
+  supplier:
+    registered_location: Supplier registered city, region and country
+public_filter_meanings:
+  approved_in: Approved orders in a date window such as '2026-Q4'
+  created_in: Orders created during a date window
+  posted_in: Payments posted during a date window; use only with posted_payments alone
+  order_value: Whole-order amount threshold in USD, with op and decimal-string usd
+  buyer: Buyer business name
+  supplier: Supplier business name
+  department: Ordering department
+  status: Order approval status
+  line_category: Matching lines in a broad product category (e.g. cables), using approved_line_value
+  line_product: Matching lines of an exact named product, using approved_line_value
+  contains_category: Whole orders containing a broad product category (e.g. cables)
+  contains_product: Whole orders containing an exact named product rather than a broad category

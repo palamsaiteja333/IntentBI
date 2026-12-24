@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#222426"
+backgroundColor = "#F6F6F5"
+secondaryBackgroundColor = "#F6F6F6"
+textColor = "#1E2023"
+borderColor = "#D1D3D4"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#EAEAEA"
+dataframeHeaderTextColor = "#1E2023"
+dataframeBorderColor = "#D1D3D4"
+
+[client]
+toolbarMode = "minimal"
